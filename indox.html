@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Standalone Application</title>
+
+    <style>
+        /* Reset and Base Styles */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Container */
+        #app {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 { margin-bottom: 1rem; }
+        p { margin-bottom: 1.5rem; color: #666; }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <h1>Ready to Code</h1>
+        <p>This is a standalone HTML file with no build steps.</p>
+        <button id="actionBtn">Click Me</button>
+        <div id="output" style="margin-top: 20px; font-weight: bold;"></div>
+    </div>
+
+    <script>
+        // Use an IIFE (Immediately Invoked Function Expression) to avoid polluting global scope
+        (function() {
+            console.log("App Initialized");
+
+            // --- Configuration ---
+            const elements = {
+                btn: document.getElementById('actionBtn'),
+                output: document.getElementById('output')
+            };
+
+            // --- State ---
+            let count = 0;
+
+            // --- Functions ---
+            function handleClick() {
+                count++;
+                elements.output.textContent = "Button clicked " + count + " times.";
+                console.log("Count updated:", count);
+            }
+
+            // --- Event Listeners ---
+            if (elements.btn) {
+                elements.btn.addEventListener('click', handleClick);
+            }
+
+        })();
+    </script>
+</body>
+</html>
